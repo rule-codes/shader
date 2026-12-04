@@ -25,17 +25,6 @@ extension Shader.WebGPU {
 }
 
 extension Shader.WebGPU.Reading {
-    /// The reads not yet answered, by the number the page answers each with.
-    struct Waiting {
-        var next: Int32 = 0
-        var all: [Int32: Shader.WebGPU.Reading] = [:]
-
-        mutating func add(_ reading: Shader.WebGPU.Reading) -> Int32 {
-            next &+= 1
-            all[next] = reading
-            return next
-        }
-    }
 
     /// A module in a page runs on one thread, and only the page's answers take a reading out.
     nonisolated(unsafe) static var waiting = Waiting()

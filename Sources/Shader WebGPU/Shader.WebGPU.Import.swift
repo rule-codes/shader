@@ -1,5 +1,4 @@
 #if os(WASI)
-    // The functions the page gives the module: see `Shader.WebGPU.script`.
     @_extern(wasm, module: "shader_webgpu", name: "kernel")
     @_extern(c)
     func shaderWebGPUKernel(_ name: UnsafePointer<UInt8>, _ nameCount: Int32, _ text: UnsafePointer<UInt8>, _ textCount: Int32) -> Int32
