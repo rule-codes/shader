@@ -1,4 +1,4 @@
-#if canImport(Metal)
+#if Cardinal && canImport(Metal)
     public import Shader
     public import Metal
 

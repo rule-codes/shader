@@ -9,9 +9,14 @@ let package = Package(
         .library(name: "Shader Metal", targets: ["Shader Metal"]),
         .library(name: "Shader WebGPU", targets: ["Shader WebGPU"]),
     ],
+    traits: [
+        .trait(name: "Cardinal", description: "The target Shader Metal, which counts in Cardinal: kernels run through Apple's Metal."),
+        .trait(name: "WebGPU", description: "The target Shader WebGPU: kernels and stages sent to a page's GPU."),
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
     ],
     targets: [
         .target(
@@ -31,7 +36,9 @@ let package = Package(
         .target(
             name: "Shader WebGPU",
             dependencies: [
-                .target(name: "Shader")
+                .target(name: "Shader"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
             ],
             swiftSettings: [.enableExperimentalFeature("Extern")]
         ),
