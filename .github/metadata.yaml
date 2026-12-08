@@ -8,4 +8,4 @@ homepage: "https://rule.codes"
 readme:
   family: E
 embedded-target: Shader
-layer: atoms
+class: atom
