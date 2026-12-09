@@ -1,6 +1,6 @@
 # shader
 
-Use this package to write a kernel, code that runs at every place of a grid over buffers, once in Swift. Conform to `Shader.Kernel` and read and write through `Shader.Buffer`. `run(over:)` runs it on the CPU; swift-shader-compiler writes it in a GPU's language.
+Use this package to write a kernel, code that runs at every place of a grid over buffers, once in Swift. Conform to `Shader.Kernel` and read and write through `Shader.Buffer`. `run(over:)` runs it on the CPU; shader-compiler writes it in a GPU's language.
 
 ## Laws
 
