@@ -1,5 +1,4 @@
 extension Shader {
-    /// What a kernel is handed: the memory bound at each number.
     @safe
     public struct Arguments {
         #if SHADER
@@ -13,9 +12,10 @@ extension Shader {
             @usableFromInline
             internal let textures: [Shader.Texture]
 
-            /// The memory that begins at each address, and each texture, by its number.
             @unsafe
             @inlinable
+            // swift-linter:disable:next unsafe pointer in public signature
+            // REASON: the host side wraps raw device memory the caller owns; no safe form holds an address the library does not allocate.
             public init(_ addresses: [UnsafeMutableRawPointer], textures: [Shader.Texture] = []) {
                 unsafe self.addresses = addresses
                 self.textures = textures
@@ -25,7 +25,6 @@ extension Shader {
 }
 
 extension Shader.Arguments {
-    /// The buffer bound at a number.
     @inlinable
     @inline(__always)
     public subscript<Element>(number: Int32) -> Shader.Buffer<Element> {
@@ -38,7 +37,6 @@ extension Shader.Arguments {
 }
 
 extension Shader.Arguments {
-    /// The texture bound at a number. Textures are numbered apart from buffers.
     @inlinable
     @inline(__always)
     public func texture(_ number: Int32) -> Shader.Texture {

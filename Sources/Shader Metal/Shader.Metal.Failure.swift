@@ -3,7 +3,6 @@
     public import Metal
 
     extension Shader.Metal {
-        /// A call to the GPU that failed, and why.
         public struct Failure: Swift.Error, Sendable, Hashable {
             public let call: Swift.String
             public let reason: Swift.String?
@@ -16,7 +15,6 @@
     }
 
     extension Shader.Metal.Failure {
-        /// Why commands the GPU has finished did not complete, or nil if they did.
         public init?(_ commands: any MTLCommandBuffer) {
             guard commands.status != .completed else { return nil }
             guard let error = commands.error else {

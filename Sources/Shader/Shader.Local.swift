@@ -1,6 +1,4 @@
 extension Shader {
-    /// An array a place of a grid keeps to itself and reads at places that vary, numbered so that a GPU keeps it apart
-    /// from everything else the place holds: the number must be a constant, and each array of a kernel its own.
     public struct Local<let count: Int, Element: Shader.Word> {
         #if SHADER
             @usableFromInline
@@ -10,7 +8,6 @@ extension Shader {
             internal var words: InlineArray<count, UInt32>
         #endif
 
-        /// The array numbered so, every element zero.
         @inlinable
         @inline(__always)
         public init(_ number: Int32) {

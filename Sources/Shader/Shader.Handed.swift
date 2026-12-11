@@ -1,7 +1,4 @@
 extension Shader {
-    /// What a vertex stage hands the fragment stage beside the position: two vectors that vary over the triangle
-    /// between its corners, and one of whole numbers that is the same all over it, taken from the triangle's first
-    /// corner.
     public struct Handed: Sendable, Hashable {
         public var first: SIMD4<Float>
         public var second: SIMD4<Float>
@@ -19,7 +16,6 @@ extension Shader {
 
 #if SHADER
     extension Shader.Handed {
-        /// What the vertex stage handed this fragment.
         @inlinable
         @inline(__always)
         public static var taken: Self {

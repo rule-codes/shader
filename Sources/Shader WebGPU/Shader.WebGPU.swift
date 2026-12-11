@@ -2,34 +2,10 @@
     public import Shader
 
     extension Shader {
-        /// Kernels run on the browser's GPU through WebGPU, from WebAssembly: kernels written in WGSL by swift-shader-
-        /// compiler, the one array of words, `heap`, their buffers lie in, and the dispatches that run them in order.
-        ///
-        /// The page holds the GPU: `Shader.WebGPU.script` is the JavaScript that gives the module its imports, from the
-        /// module `shader_webgpu`, over a device and a canvas. Elsewhere than in WebAssembly nothing is sent.
         public enum WebGPU {}
     }
 
     extension Shader.WebGPU {
-        /// The JavaScript that gives a module its `shader_webgpu` imports, as an ES module. A page calls
-        /// `webgpu(device, canvas, exports, options)` with a `GPUDevice`, a canvas or nil, and a function that gives the
-        /// module's exports once it is made, and passes `.imports` to `WebAssembly.instantiate` under `shader_webgpu`.
-        ///
-        /// A frame reaches the canvas in one of two ways. `Shader.WebGPU.show(at:columns:rows:)` draws encoded pixels that
-        /// lie on the heap into the canvas's texture of the frame the page is in, with a pass of its own: the canvas is
-        /// configured in the browser's preferred format and needs nothing more, so this works wherever WebGPU does. With
-        /// `options.storage` the canvas is configured as `rgba8unorm` that a kernel may write, for a kernel that writes a
-        /// whole frame itself, such as Picture Shader's `present`; not every browser gives a canvas such a texture.
-        ///
-        /// The canvas is opaque unless `options.alpha` is `"premultiplied"`: the page then shows through where a pixel's
-        /// alpha is below one, and the colours written must already be multiplied by their alpha.
-        ///
-        /// A stage draws in a pass: `Shader.WebGPU.Pass.begin(_:clear:)` opens one into a texture or into the canvas,
-        /// and draws and dispatches run in the order they are sent. A stage reads `heap` and does not write it. A text
-        /// names the textures it uses as `shader_texture<number>` in group 1, and the sampler in group 0 at binding 4.
-        ///
-        /// Submits and reads run in the order the module sends them. One that names a kernel not compiled yet waits for
-        /// it, and every one after it waits behind it; `ready()` is the promise that every kernel is compiled.
         public static let script: Swift.String = #"""
             export function webgpu(device, canvas, exports, options = {}) {
               const memory = () => exports().memory;

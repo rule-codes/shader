@@ -7,9 +7,6 @@
     #endif
 
     extension Shader.Metal {
-        /// How long the GPU spent in each kernel, from the GPU's start and end of the commands that ran it alone. A
-        /// renderer that is given one sends each kernel in commands of its own and waits for them, so it is for
-        /// measuring, not for drawing films.
         public final class Timing: Sendable {
             private let kept = Mutex<[Swift.String: Shader.Metal.Timing.Entry]>([:])
 
@@ -18,7 +15,6 @@
     }
 
     extension Shader.Metal.Timing {
-        /// Counts one run of a kernel that took `seconds` of the GPU.
         public func record(_ name: Swift.String, seconds: Double) {
             kept.withLock { entries in
                 entries[name, default: Shader.Metal.Timing.Entry(name: name)].count += 1
@@ -26,12 +22,10 @@
             }
         }
 
-        /// Every kernel run, the one that took longest in all first.
         public var entries: [Shader.Metal.Timing.Entry] {
             kept.withLock { $0.values.sorted { $0.seconds > $1.seconds } }
         }
 
-        /// The entries as a table: kernel, runs, GPU seconds in all, milliseconds a run and share of the whole.
         public var report: Swift.String {
             let entries = entries
             let whole = entries.reduce(0) { $0 + $1.seconds }
@@ -58,8 +52,6 @@
 
     #if canImport(Metal)
         extension Shader.Metal.Timing {
-            /// Counts the commands' GPU time against the kernel named by `name` once they complete; to be called before
-            /// they are sent.
             public func record(_ name: Swift.String, of commands: any MTLCommandBuffer) {
                 commands.addCompletedHandler { [self] done in
                     guard done.status == .completed else { return }

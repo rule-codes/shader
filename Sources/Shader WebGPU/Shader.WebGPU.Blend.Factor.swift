@@ -2,7 +2,6 @@
     public import Shader
 
     extension Shader.WebGPU.Blend {
-        /// What a value is multiplied by.
         public enum Factor: Int32, Sendable, Hashable, CaseIterable {
             case zero = 0
             case one = 1

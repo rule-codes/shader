@@ -1,10 +1,8 @@
 extension Shader {
-    /// Places that run side by side in one row of a grid, each in a lane of its own. On the CPU there is one lane.
     public enum Lane {}
 }
 
 extension Shader.Lane {
-    /// Which lane this is, counted from 0.
     @inlinable
     @inline(__always)
     public static var index: Int32 {
@@ -15,7 +13,6 @@ extension Shader.Lane {
         #endif
     }
 
-    /// How many lanes run side by side.
     @inlinable
     @inline(__always)
     public static var count: Int32 {
@@ -26,7 +23,6 @@ extension Shader.Lane {
         #endif
     }
 
-    /// Waits until every lane has come here and what they wrote can be read.
     @inlinable
     @inline(__always)
     public static func wait() {
@@ -35,7 +31,6 @@ extension Shader.Lane {
         #endif
     }
 
-    /// The sum of a number over the lanes up to and with this one.
     @inlinable
     @inline(__always)
     public static func sum(_ number: Float) -> Float {
@@ -46,7 +41,6 @@ extension Shader.Lane {
         #endif
     }
 
-    /// The number the last lane holds.
     @inlinable
     @inline(__always)
     public static func last(_ number: Float) -> Float {

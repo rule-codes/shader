@@ -1,8 +1,6 @@
 public import Numeric
 
 extension Shader {
-    /// Functions of a `Float` that a GPU works its own way, so that their last bits differ from the CPU's: swift-numeric's,
-    /// which a shader build makes the GPU's own.
     public enum Math {}
 }
 

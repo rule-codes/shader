@@ -1,5 +1,4 @@
 extension Shader {
-    /// A value of one word.
     public protocol Word {
         init(word: UInt32)
         var word: UInt32 { get }

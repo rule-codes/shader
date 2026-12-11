@@ -1,5 +1,4 @@
 extension Shader {
-    /// A texture a kernel writes, as vectors of red, green, blue and alpha.
     @safe
     public struct Surface {
         #if SHADER
@@ -12,7 +11,6 @@ extension Shader {
             @usableFromInline
             internal let columns: Int32
 
-            /// A surface of so many columns over memory, a vector to a place.
             @inlinable
             public init(_ pixels: Shader.Buffer<SIMD4<Float>>, columns: Int32) {
                 self.pixels = pixels
@@ -23,7 +21,6 @@ extension Shader {
 }
 
 extension Shader.Surface {
-    /// Puts a vector at a place.
     @inlinable
     @inline(__always)
     public func write(_ vector: SIMD4<Float>, at place: Shader.Place) {

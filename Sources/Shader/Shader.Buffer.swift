@@ -1,21 +1,20 @@
 extension Shader {
-    /// Elements in memory a kernel reads and writes.
     @safe
     public struct Buffer<Element: Shader.Element> {
         @usableFromInline
         internal let words: Shader.Words
 
         #if SHADER
-            /// The buffer bound at an index.
             @inlinable
             @inline(__always)
             public init(_ index: Int32) {
                 words = Shader.Words(index: index)
             }
         #else
-            /// The elements that begin at an address.
             @unsafe
             @inlinable
+            // swift-linter:disable:next unsafe pointer in public signature
+            // REASON: the host side wraps raw device memory the caller owns; no safe form holds an address the library does not allocate.
             public init(_ base: UnsafeMutableRawPointer) {
                 unsafe words = Shader.Words(base: base)
             }
@@ -24,7 +23,6 @@ extension Shader {
 }
 
 extension Shader.Buffer {
-    /// The element at an index.
     @inlinable
     @inline(__always)
     public subscript(index: Int32) -> Element {

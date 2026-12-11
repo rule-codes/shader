@@ -1,19 +1,13 @@
 extension Shader {
-    /// A number a buffer holds vectors of.
     public protocol Component {
-        /// How many bytes a component takes.
         static var width: Int32 { get }
 
-        /// Two components at a byte offset that is a multiple of 4.
         static func pair(_ words: Shader.Words, at offset: Int32) -> (x: Self, y: Self)
 
-        /// Puts two components at a byte offset that is a multiple of 4.
         static func put(_ x: Self, _ y: Self, to words: Shader.Words, at offset: Int32)
 
-        /// Four components at a byte offset that is a multiple of 8.
         static func quad(_ words: Shader.Words, at offset: Int32) -> (x: Self, y: Self, z: Self, w: Self)
 
-        /// Puts four components at a byte offset that is a multiple of 8.
         static func put(_ x: Self, _ y: Self, _ z: Self, _ w: Self, to words: Shader.Words, at offset: Int32)
     }
 }

@@ -1,13 +1,10 @@
 extension Shader {
-    /// A texture of two dimensions, as vectors of red, green, blue and alpha: read at a place, sampled between
-    /// places, or written at a place.
     @safe
     public struct Texture {
         #if SHADER
             @usableFromInline
             internal let number: Int32
 
-            /// The texture bound at a number.
             @inlinable
             @inline(__always)
             public init(_ number: Int32) {
@@ -23,7 +20,6 @@ extension Shader {
             @usableFromInline
             internal let rows: Int32
 
-            /// A texture of so many columns and rows over memory, a vector to a place, row by row.
             @inlinable
             public init(_ pixels: Shader.Buffer<SIMD4<Float>>, columns: Int32, rows: Int32) {
                 self.pixels = pixels
@@ -35,7 +31,6 @@ extension Shader {
 }
 
 extension Shader.Texture {
-    /// The vector at a place, which must lie in the texture.
     @inlinable
     @inline(__always)
     public func read(at place: Shader.Place) -> SIMD4<Float> {
@@ -47,7 +42,6 @@ extension Shader.Texture {
         #endif
     }
 
-    /// Puts a vector at a place, which must lie in the texture. A kernel writes a texture; a stage does not.
     @inlinable
     @inline(__always)
     public func write(_ vector: SIMD4<Float>, at place: Shader.Place) {
@@ -58,9 +52,6 @@ extension Shader.Texture {
         #endif
     }
 
-    /// The vector at a point between places, in the texture's own measure: the place in column `c` and row `r` has
-    /// its middle at `(c + 0.5, r + 0.5)`. The four places around the point are weighed by how near each is, and a
-    /// point beyond the edge reads the edge.
     @inlinable
     @inline(__always)
     public func sample(at point: SIMD2<Float>) -> SIMD4<Float> {

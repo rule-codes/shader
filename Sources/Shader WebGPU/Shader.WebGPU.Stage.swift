@@ -3,20 +3,14 @@
     public import Shader
 
     extension Shader.WebGPU {
-        /// A vertex and a fragment stage the page compiles from their WGSL into one pipeline that draws triangles into a
-        /// target of one format with one blend.
         public struct Stage: Sendable, Hashable {
             public let name: Swift.String
 
-            /// The page's number for the pipeline.
             let handle: Int32
         }
     }
 
     extension Shader.WebGPU.Stage {
-        /// The stages named so in their WGSL texts, handed to the page to compile, which it does without the module
-        /// waiting: a draw waits on the GPU's side until they are compiled. `format` is the target's, or nil for the
-        /// page's canvas.
         public init(
             vertex: Swift.String,
             text vertexText: Swift.String,
@@ -38,7 +32,8 @@
                 handle = all.withUnsafeBufferPointer { all in
                     counts.withUnsafeBufferPointer { counts in
                         state.withUnsafeBufferPointer { state in
-                            unsafe shaderWebGPUStage(all.baseAddress!, counts.baseAddress!, state.baseAddress!)
+                            guard let allBase = all.baseAddress, let countsBase = counts.baseAddress, let stateBase = state.baseAddress else { return -1 }
+                            return unsafe shaderWebGPUStage(allBase, countsBase, stateBase)
                         }
                     }
                 }
@@ -47,10 +42,6 @@
             #endif
         }
 
-        /// Draws so many corners, three to a triangle, so many times over, in the pass that is open, after everything
-        /// sent before: its buffers at the places of `heap`, in words, that `bases` gives by number, and its textures
-        /// by number. `within` is the part of the target it may change, as left, top, width and height in pixels, or
-        /// nil for all of it.
         public func draw(
             vertices: Cardinal,
             instances: Cardinal = 1,
@@ -70,7 +61,8 @@
                 all.withUnsafeBufferPointer { words in
                     handles.withUnsafeBufferPointer { handles in
                         counts.withUnsafeBufferPointer { counts in
-                            unsafe shaderWebGPUDraw(handle, counts.baseAddress!, words.baseAddress!, handles.baseAddress!)
+                            guard let countsBase = counts.baseAddress, let wordsBase = words.baseAddress, let handlesBase = handles.baseAddress else { return }
+                            unsafe shaderWebGPUDraw(handle, countsBase, wordsBase, handlesBase)
                         }
                     }
                 }

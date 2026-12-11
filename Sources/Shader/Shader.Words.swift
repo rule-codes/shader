@@ -1,5 +1,4 @@
 extension Shader {
-    /// A buffer's memory as words of 32 bits, read and written at byte offsets that are multiples of 4.
     @safe
     public struct Words {
         #if SHADER
@@ -25,7 +24,6 @@ extension Shader {
 }
 
 extension Shader.Words {
-    /// The word at a byte offset.
     @inlinable
     @inline(__always)
     public subscript(offset: Int32) -> UInt32 {
@@ -47,7 +45,6 @@ extension Shader.Words {
 }
 
 extension Shader.Words {
-    /// The byte at an offset.
     @inlinable
     @inline(__always)
     public subscript(byte offset: Int32) -> UInt8 {
@@ -69,7 +66,6 @@ extension Shader.Words {
 }
 
 extension Shader.Words {
-    /// The two words at a byte offset that is a multiple of 8, the first one lowest.
     @inlinable
     @inline(__always)
     public subscript(wide offset: Int32) -> UInt64 {

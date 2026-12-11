@@ -4,7 +4,6 @@
     public import Cardinal
 
     extension Shader.Metal {
-        /// One compiled kernel, by the name its text gives it.
         public struct Kernel: Sendable {
             public let name: Swift.String
             public let pipeline: any MTLComputePipelineState
@@ -17,9 +16,6 @@
     }
 
     extension Shader.Metal.Kernel {
-        /// Encodes the kernel over a grid of `width` by `height` on an encoder, named for the kernel, followed by a
-        /// barrier where `barrier` says so; nothing for an empty grid. Without a `group` a row of threads is 256
-        /// wide and a grid of rows is drawn in squares of 16.
         public func dispatch(
             on encoder: any MTLComputeCommandEncoder,
             barrier: Shader.Metal.Kernel.Barrier,

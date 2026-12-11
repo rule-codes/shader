@@ -3,9 +3,6 @@
     public import Shader
 
     extension Shader.WebGPU {
-        /// Reads words of the heap once the GPU has run every command sent before, without waiting for it: a page
-        /// cannot wait for the GPU within a turn, so `landed` is called on a later turn, with the words, or with nil
-        /// where they could not be read. Elsewhere than in WebAssembly it is called at once with nil.
         public static func read(at place: UInt32, words count: Cardinal, _ landed: @escaping @Sendable ([UInt32]?) -> Void) {
             #if os(WASI)
                 let count = Int(bitPattern: count)
@@ -25,7 +22,6 @@
     }
 
     extension Shader.WebGPU {
-        /// A read of the heap the page has not answered yet: the address of the words the page writes, and who is told.
         struct Reading {
             let address: UInt
             let count: Int
@@ -39,7 +35,6 @@
     }
 
     #if os(WASI)
-        /// The page's answer to a read: its words are in place, or, `succeeded` zero, they could not be read.
         @_expose(wasm, "shader_webgpu_landed")
         @_cdecl("shader_webgpu_landed")
         // swift-linter:disable:next compound identifier
