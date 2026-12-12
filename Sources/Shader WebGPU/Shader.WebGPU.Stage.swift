@@ -50,9 +50,9 @@
             within: SIMD4<Int32>? = nil
         ) {
             guard vertices > .zero, instances > .zero else { return }
-            var all = [UInt32](repeating: 0, count: 32)
-            for (number, base) in bases.prefix(32).enumerated() { all[number] = base }
             #if os(WASI)
+                var all = [UInt32](repeating: 0, count: 32)
+                for (number, base) in bases.prefix(32).enumerated() { all[number] = base }
                 let handles = Shader.WebGPU.handles(textures)
                 let area = within ?? SIMD4(-1, -1, -1, -1)
                 let counts: [Int32] = [

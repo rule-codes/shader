@@ -28,9 +28,9 @@
 
         public func dispatch(columns: Cardinal, rows: Cardinal, bases: [UInt32], textures: [Shader.WebGPU.Texture?] = []) {
             guard columns > .zero, rows > .zero else { return }
-            var all = [UInt32](repeating: 0, count: 32)
-            for (number, base) in bases.prefix(32).enumerated() { all[number] = base }
             #if os(WASI)
+                var all = [UInt32](repeating: 0, count: 32)
+                for (number, base) in bases.prefix(32).enumerated() { all[number] = base }
                 let handles = Shader.WebGPU.handles(textures)
                 all.withUnsafeBufferPointer { words in
                     handles.withUnsafeBufferPointer { handles in
