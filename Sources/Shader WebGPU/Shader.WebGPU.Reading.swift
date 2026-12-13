@@ -13,12 +13,6 @@
                 landed(nil)
             #endif
         }
-
-        @available(*, deprecated, message: "rewrite: read(at: $0, words: Cardinal(UInt(clamping: $1)), $2)")
-        @_disfavoredOverload
-        public static func read<Count: BinaryInteger>(at place: UInt32, words count: Count, _ landed: @escaping @Sendable ([UInt32]?) -> Void) {
-            read(at: place, words: Cardinal(UInt(clamping: count)), landed)
-        }
     }
 
     extension Shader.WebGPU {

@@ -24,18 +24,6 @@
             #endif
         }
 
-        @available(*, deprecated, message: "rewrite: Texture.init(columns: Cardinal(UInt(clamping: $0)), rows: Cardinal(UInt(clamping: $1)), format: $2)")
-        @_disfavoredOverload
-        public init<Count: BinaryInteger>(columns: Count, rows: Count, format: Format) {
-            self.init(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)), format: format)
-        }
-
-        @available(*, deprecated, message: "rewrite: Texture.init(columns: Cardinal(UInt(clamping: $0)), rows: Cardinal(UInt(clamping: $1)))")
-        @_disfavoredOverload
-        public init<Count: BinaryInteger>(columns: Count, rows: Count) {
-            self.init(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)))
-        }
-
         public func release() {
             #if os(WASI)
                 shaderWebGPURelease(handle)

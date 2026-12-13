@@ -46,17 +46,5 @@
                 }
             #endif
         }
-
-        @available(*, deprecated, message: "rewrite: dispatch(columns: Cardinal(UInt(clamping: $0)), rows: Cardinal(UInt(clamping: $1)), bases: $2, textures: $3)")
-        @_disfavoredOverload
-        public func dispatch<Count: BinaryInteger>(columns: Count, rows: Count, bases: [UInt32], textures: [Shader.WebGPU.Texture?]) {
-            dispatch(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)), bases: bases, textures: textures)
-        }
-
-        @available(*, deprecated, message: "rewrite: dispatch(columns: Cardinal(UInt(clamping: $0)), rows: Cardinal(UInt(clamping: $1)), bases: $2)")
-        @_disfavoredOverload
-        public func dispatch<Count: BinaryInteger>(columns: Count, rows: Count, bases: [UInt32]) {
-            dispatch(columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)), bases: bases)
-        }
     }
 #endif

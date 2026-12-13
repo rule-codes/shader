@@ -18,14 +18,6 @@
     }
 
     extension Shader.WebGPU.Heap {
-        @available(*, deprecated, message: "rewrite: Heap.init(words: Cardinal(UInt(clamping: $0)))")
-        @_disfavoredOverload
-        public init<Count: BinaryInteger>(words capacity: Count) {
-            self.init(words: Cardinal(UInt(clamping: capacity)))
-        }
-    }
-
-    extension Shader.WebGPU.Heap {
         public mutating func take(_ words: Cardinal) -> UInt32? {
             let used = Int(bitPattern: top)
             let asked = Int(bitPattern: words)
@@ -34,12 +26,6 @@
             guard end <= Int(bitPattern: capacity) else { return nil }
             top = Ordinal(UInt(end))
             return UInt32(start)
-        }
-
-        @available(*, deprecated, message: "rewrite: take(Cardinal(UInt(clamping: $0)))")
-        @_disfavoredOverload
-        public mutating func take<Count: BinaryInteger>(_ words: Count) -> UInt32? {
-            take(Cardinal(UInt(clamping: words)))
         }
 
         public mutating func take<Value>(_ values: [Value]) -> UInt32? {
@@ -61,12 +47,6 @@
         public mutating func reset(to mark: Ordinal = 0) {
             top = Swift.min(mark, top)
         }
-
-        @available(*, deprecated, message: "rewrite: reset(to: Ordinal(UInt(clamping: $0)))")
-        @_disfavoredOverload
-        public mutating func reset<Position: BinaryInteger>(to mark: Position) {
-            reset(to: Ordinal(UInt(clamping: mark)))
-        }
     }
 
     extension Shader.WebGPU {
@@ -82,12 +62,6 @@
             #if os(WASI)
                 shaderWebGPUShow(Int32(bitPattern: place), Int32(clamping: Int(bitPattern: columns)), Int32(clamping: Int(bitPattern: rows)))
             #endif
-        }
-
-        @available(*, deprecated, message: "rewrite: show(at: $0, columns: Cardinal(UInt(clamping: $1)), rows: Cardinal(UInt(clamping: $2)))")
-        @_disfavoredOverload
-        public static func show<Count: BinaryInteger>(at place: UInt32, columns: Count, rows: Count) {
-            show(at: place, columns: Cardinal(UInt(clamping: columns)), rows: Cardinal(UInt(clamping: rows)))
         }
     }
 #endif
