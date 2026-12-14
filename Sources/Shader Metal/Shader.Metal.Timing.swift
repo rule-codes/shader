@@ -8,6 +8,8 @@
 
     extension Shader.Metal {
         public final class Timing: Sendable {
+            // swift-linter:disable:next lock without reason
+            // REASON: recorded from Metal's command buffer completion handler on its own thread; no await inside.
             private let kept = Mutex<[Swift.String: Shader.Metal.Timing.Entry]>([:])
 
             public init() {}
