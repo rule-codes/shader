@@ -14,8 +14,6 @@ extension Shader {
 
             @unsafe
             @inlinable
-            // swift-linter:disable:next unsafe pointer in public signature
-            // REASON: the host side wraps raw device memory the caller owns; no safe form holds an address the library does not allocate.
             public init(_ addresses: [UnsafeMutableRawPointer], textures: [Shader.Texture] = []) {
                 unsafe self.addresses = addresses
                 self.textures = textures
