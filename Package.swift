@@ -30,15 +30,15 @@ let package = Package(
             name: "Shader Metal",
             dependencies: [
                 .target(name: "Shader"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Cardinal"])),
             ]
         ),
         .target(
             name: "Shader WebGPU",
             dependencies: [
                 .target(name: "Shader"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["WebGPU"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WebGPU"])),
             ],
             swiftSettings: [.enableExperimentalFeature("Extern")]
         ),
@@ -53,7 +53,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Shader"),
                 .target(name: "Shader Metal"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Cardinal"])),
             ]
         ),
     ],
