@@ -38,7 +38,7 @@
             let vector = SIMD4<Float>(1, 2, 3, 4)
             let kernel = Doubling(arguments)
             var local = Shader.Local<4, Float>(0)
-            Self.record("Shader.Buffer.init(_:)", expected: 0) { Benchmark.consume(unsafe Shader.Buffer<Float>(memory)) }
+            Self.record("Shader.Buffer.init(_: UnsafeMutableRawPointer)", expected: 0) { Benchmark.consume(unsafe Shader.Buffer<Float>(memory)) }
             Self.record("Shader.Buffer.subscript(_:)", expected: 0) {
                 floats[3] = 1.5
                 Benchmark.consume(floats[3])
