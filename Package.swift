@@ -56,6 +56,15 @@ let package = Package(
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Cardinal"])),
             ]
         ),
+        .testTarget(
+            name: "Shader WebGPU Tests",
+            dependencies: [
+                .target(name: "Shader"),
+                .target(name: "Shader WebGPU"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["WebGPU"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["WebGPU"])),
+            ]
+        ),
     ],
     swiftLanguageModes: [.v6]
 )

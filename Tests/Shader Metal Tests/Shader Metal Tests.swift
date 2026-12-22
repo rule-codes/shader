@@ -34,17 +34,5 @@
                 #expect(pool.buffers[2 << 20]?.map(\.given) == [2])
             }
         }
-
-        @Suite
-        struct Timing {
-            @Test func `timing counts each kernel's runs and seconds, the longest first`() {
-                let timing = Shader.Metal.Timing()
-                timing.record("paint", seconds: 0.5)
-                timing.record("copy", seconds: 0.25)
-                timing.record("paint", seconds: 1)
-                #expect(timing.entries == [.init(name: "paint", count: 2, seconds: 1.5), .init(name: "copy", count: 1, seconds: 0.25)])
-                #expect(timing.report.contains("paint\t2\t1.500\t750.000\t85.7%"))
-            }
-        }
     }
 #endif
