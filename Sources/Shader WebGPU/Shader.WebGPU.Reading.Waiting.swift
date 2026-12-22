@@ -1,4 +1,4 @@
-#if WebGPU
+#if WebGPU && os(WASI)
     import Shader
 
     extension Shader.WebGPU.Reading {

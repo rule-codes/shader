@@ -68,23 +68,5 @@
                 }
             #endif
         }
-
-        @available(*, deprecated, message: "Pass the counts as Cardinal: draw(vertices: Cardinal(UInt(clamping: vertices)), instances: Cardinal(UInt(clamping: instances)), ...)")
-        @_disfavoredOverload
-        public func draw<Count: BinaryInteger>(
-            vertices: Count,
-            instances: Count = 1,
-            bases: [UInt32],
-            textures: [Shader.WebGPU.Texture?] = [],
-            within: SIMD4<Int32>? = nil
-        ) {
-            draw(
-                vertices: Cardinal(UInt(clamping: vertices)),
-                instances: Cardinal(UInt(clamping: instances)),
-                bases: bases,
-                textures: textures,
-                within: within
-            )
-        }
     }
 #endif

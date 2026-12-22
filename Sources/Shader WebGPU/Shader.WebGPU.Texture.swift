@@ -31,11 +31,13 @@
         }
     }
 
-    extension Shader.WebGPU {
-        static func handles(_ textures: [Texture?]) -> [Int32] {
-            var all = [Int32](repeating: -1, count: 8)
-            for (number, texture) in textures.prefix(8).enumerated() { all[number] = texture?.handle ?? -1 }
-            return all
+    #if os(WASI)
+        extension Shader.WebGPU {
+            static func handles(_ textures: [Texture?]) -> [Int32] {
+                var all = [Int32](repeating: -1, count: 8)
+                for (number, texture) in textures.prefix(8).enumerated() { all[number] = texture?.handle ?? -1 }
+                return all
+            }
         }
-    }
+    #endif
 #endif

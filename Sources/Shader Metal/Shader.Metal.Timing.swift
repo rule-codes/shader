@@ -18,8 +18,10 @@
     extension Shader.Metal.Timing {
         public func record(_ name: Swift.String, seconds: Double) {
             kept.withLock { entries in
-                entries[name, default: Shader.Metal.Timing.Entry(name: name)].count += 1
-                entries[name, default: Shader.Metal.Timing.Entry(name: name)].seconds += seconds
+                var entry = entries[name] ?? Shader.Metal.Timing.Entry(name: name)
+                entry.count += 1
+                entry.seconds += seconds
+                entries[name] = entry
             }
         }
 

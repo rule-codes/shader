@@ -15,20 +15,20 @@
         }
     }
 
-    extension Shader.WebGPU {
-        struct Reading {
-            let address: UInt
-            let count: Int
-            let landed: @Sendable ([UInt32]?) -> Void
-        }
-    }
-
-    extension Shader.WebGPU.Reading {
-        // SAFETY: The reads not yet answered. A module in a page runs on one thread, and only the page's answers take a reading out.
-        nonisolated(unsafe) static var waiting = Waiting()
-    }
-
     #if os(WASI)
+        extension Shader.WebGPU {
+            struct Reading {
+                let address: UInt
+                let count: Int
+                let landed: @Sendable ([UInt32]?) -> Void
+            }
+        }
+
+        extension Shader.WebGPU.Reading {
+            // SAFETY: The reads not yet answered. A module in a page runs on one thread, and only the page's answers take a reading out.
+            nonisolated(unsafe) static var waiting = Waiting()
+        }
+
         @_expose(wasm, "shader_webgpu_landed")
         @_cdecl("shader_webgpu_landed")
         // swift-linter:disable:next compound identifier
