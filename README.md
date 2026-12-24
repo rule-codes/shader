@@ -11,7 +11,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/shader", branch: "main")`
 - `.product(name: "Shader", package: "shader")`
 - `.product(name: "Shader Metal", package: "shader")`
-- `.product(name: "Shader WebGPU", package: "shader")`
+- `.product(name: "Shader WebGPU", package: "shader")`, which needs `traits: ["WebGPU"]` on the `.package` line
 
 ## Products
 
