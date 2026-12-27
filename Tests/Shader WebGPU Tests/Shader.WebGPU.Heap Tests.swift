@@ -43,5 +43,33 @@
             heap.reset()
             #expect(heap.top == 0)
         }
+
+        @Test
+        func `a piece larger than any heap is refused, and one that ends the heap leaves room for none`() {
+            var heap = Shader.WebGPU.Heap(words: 256)
+            #expect(heap.take(Cardinal(UInt.max)) == nil)
+            #expect(heap.top == 0)
+            var whole = Shader.WebGPU.Heap(words: Cardinal(UInt.max))
+            #expect(whole.take(Cardinal(UInt.max)) == 0)
+            #expect(whole.take(1) == nil)
+            #expect(whole.take(0) == nil)
+        }
+
+        @Test
+        func `a piece whose start no 32-bit place can name is refused`() {
+            var heap = Shader.WebGPU.Heap(words: Cardinal(UInt.max))
+            #expect(heap.take(Cardinal(UInt(UInt32.max) - 63)) == 0)
+            #expect(heap.take(1) == UInt32.max - 63)
+            #expect(heap.take(1) == nil)
+        }
+
+        @Test
+        func `values larger than the heap has left take nothing, and a last piece may fill it`() {
+            var heap = Shader.WebGPU.Heap(words: 66)
+            #expect(heap.take([UInt8](repeating: 1, count: 4)) == 0)
+            #expect(heap.take([UInt32](repeating: 1, count: 3)) == nil)
+            #expect(heap.take([UInt32](repeating: 1, count: 2)) == 64)
+            #expect(heap.top == 66)
+        }
     }
 #endif

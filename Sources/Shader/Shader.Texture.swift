@@ -21,7 +21,8 @@ extension Shader {
             internal let rows: Int32
 
             @inlinable
-            public init(_ pixels: Shader.Buffer<SIMD4<Float>>, columns: Int32, rows: Int32) {
+            public init?(_ pixels: Shader.Buffer<SIMD4<Float>>, columns: Int32, rows: Int32) {
+                guard columns > 0, rows > 0, columns <= Int32.max / SIMD4<Float>.stride / rows else { return nil }
                 self.pixels = pixels
                 self.columns = columns
                 self.rows = rows
@@ -61,8 +62,8 @@ extension Shader.Texture {
         #else
             let x = Swift.min(Swift.max(point.x - 0.5, 0), Float(columns - 1))
             let y = Swift.min(Swift.max(point.y - 0.5, 0), Float(rows - 1))
-            let left = Int32(x.rounded(.down))
-            let top = Int32(y.rounded(.down))
+            let left = Swift.min(Int32(exactly: x.rounded(.down)) ?? 0, columns - 1)
+            let top = Swift.min(Int32(exactly: y.rounded(.down)) ?? 0, rows - 1)
             let right = Swift.min(left + 1, columns - 1)
             let bottom = Swift.min(top + 1, rows - 1)
             let across = x - Float(left)

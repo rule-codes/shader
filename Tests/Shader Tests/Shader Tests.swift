@@ -63,10 +63,51 @@ extension `Shader Tests` {
     @Suite
     struct Texture {
         @Test
-        func `A texture is read at a place, written at a place, and sampled between places with the edge beyond it`() {
-            var pixels: [SIMD4<Float>] = [SIMD4(repeating: 0), SIMD4(repeating: 1), SIMD4(repeating: 2), SIMD4(repeating: 3)]
+        func `A texture has at least one pixel, and no more than a buffer's offsets reach`() {
+            var pixels: [SIMD4<Float>] = [.zero]
             pixels.withUnsafeMutableBytes { pixels in
-                let texture = unsafe Shader.Texture(Shader.Buffer(pixels.baseAddress!), columns: 2, rows: 2)
+                let buffer = unsafe Shader.Buffer<SIMD4<Float>>(pixels.baseAddress!)
+                #expect(Shader.Texture(buffer, columns: 1, rows: 1) != nil)
+                #expect(Shader.Texture(buffer, columns: 0, rows: 1) == nil)
+                #expect(Shader.Texture(buffer, columns: 1, rows: 0) == nil)
+                #expect(Shader.Texture(buffer, columns: .min, rows: .min) == nil)
+                #expect(Shader.Texture(buffer, columns: 134_217_727, rows: 1) != nil)
+                #expect(Shader.Texture(buffer, columns: 134_217_728, rows: 1) == nil)
+                #expect(Shader.Texture(buffer, columns: 2, rows: 67_108_863) != nil)
+                #expect(Shader.Texture(buffer, columns: 2, rows: 67_108_864) == nil)
+            }
+        }
+
+        @Test
+        func `A sample at no place is no number, and a sample beyond the edge is the edge`() throws {
+            var pixels: [SIMD4<Float>] = [SIMD4(repeating: 0), SIMD4(repeating: 1), SIMD4(repeating: 2), SIMD4(repeating: 3)]
+            try pixels.withUnsafeMutableBytes { pixels in
+                let buffer = unsafe Shader.Buffer<SIMD4<Float>>(pixels.baseAddress!)
+                let texture = try #require(Shader.Texture(buffer, columns: 2, rows: 2))
+                #expect(texture.sample(at: SIMD2(.nan, 1)).x.isNaN)
+                #expect(texture.sample(at: SIMD2(1, .nan)).x.isNaN)
+                #expect(texture.sample(at: SIMD2(.infinity, -.infinity)) == SIMD4(repeating: 1))
+                #expect(texture.sample(at: SIMD2(-.infinity, .infinity)) == SIMD4(repeating: 2))
+            }
+        }
+
+        @Test(arguments: [true, false])
+        func `The last pixel of a side longer than a Float counts is still the last`(wide: Bool) throws {
+            let count = 16_777_220
+            let memory = UnsafeMutableRawPointer.allocate(byteCount: count * MemoryLayout<SIMD4<Float>>.stride, alignment: 16)
+            defer { unsafe memory.deallocate() }
+            let pixels = unsafe Shader.Buffer<SIMD4<Float>>(memory)
+            pixels[Int32(count - 1)] = SIMD4(1, 2, 3, 4)
+            let texture = try #require(Shader.Texture(pixels, columns: wide ? Int32(count) : 1, rows: wide ? 1 : Int32(count)))
+            #expect(texture.sample(at: wide ? SIMD2(.infinity, 0) : SIMD2(0, .infinity)) == SIMD4(1, 2, 3, 4))
+        }
+
+        @Test
+        func `A texture is read at a place, written at a place, and sampled between places with the edge beyond it`() throws {
+            var pixels: [SIMD4<Float>] = [SIMD4(repeating: 0), SIMD4(repeating: 1), SIMD4(repeating: 2), SIMD4(repeating: 3)]
+            try pixels.withUnsafeMutableBytes { pixels in
+                let buffer = unsafe Shader.Buffer<SIMD4<Float>>(pixels.baseAddress!)
+                let texture = try #require(Shader.Texture(buffer, columns: 2, rows: 2))
                 #expect(texture.read(at: .init(column: 1, row: 1)) == SIMD4(repeating: 3))
                 #expect(texture.sample(at: SIMD2(1, 1)) == SIMD4(repeating: 1.5))
                 #expect(texture.sample(at: SIMD2(0.5, 1.5)) == SIMD4(repeating: 2))

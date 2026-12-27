@@ -1,0 +1,135 @@
+[
+  {
+    "place": "Sources/Shader/Shader.Arguments.swift subscript index",
+    "digest": "b9ffdb46665d31a4-ba761737f4859304",
+    "claim": "precondition",
+    "reason": "Kernel, Vertex and Fragment take their buffers in init(_ arguments: Shader.Arguments), a requirement that can neither fail nor return nothing. Arguments.init(_:textures:) is @unsafe: whoever calls it promises a block for each number the kernel asks for. An exit test holds the first number past the end.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Arguments.swift texture index",
+    "digest": "c4087b789907617a-a4dd8282b0252248",
+    "claim": "precondition",
+    "reason": "Kernel, Vertex and Fragment take their textures in init(_ arguments: Shader.Arguments), a requirement that can neither fail nor return nothing. Arguments.init(_:textures:) is @unsafe: whoever calls it promises a texture for each number the kernel asks for. An exit test holds the first number past the end.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Local.swift subscript index",
+    "digest": "48cec70f59cf780f-be7d6dc1c15f2d15",
+    "claim": "precondition",
+    "reason": "A kernel reads local memory inside Shader.Kernel.run(at:), a requirement that can neither fail nor return nothing, and the same source is compiled for a GPU, where the index is not tested. The index is below count. An exit test holds the first index past the end.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Local.swift subscript index",
+    "digest": "87165d0aea14eec3-1f49d765f911c9af",
+    "claim": "precondition",
+    "reason": "A kernel writes local memory inside Shader.Kernel.run(at:), a requirement that can neither fail nor return nothing, and the setter of a subscript cannot throw. The index is below count and not negative. An exit test holds the first index before the start.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader Metal/Shader.Metal.Timing.swift record arithmetic",
+    "digest": "bfcba22edd9f65b6-f17ce4927a05dda9",
+    "claim": "safe",
+    "reason": "kept is private and record(_:seconds:) is the only code that writes it: an entry starts from Entry(name:), whose count is 0, and grows by 1 a call, so it would take 2^63 calls to pass Int.max.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Extern.swift read unseen",
+    "digest": "a46e0986e8cee3ab-550d3731f5ed2665",
+    "claim": "safe",
+    "reason": "loadUnaligned takes any address and any alignment and has no stop of its own. Word is a FixedWidthInteger that is BitwiseCopyable, as read(_:_:) requires, and Int(offset) widens an Int32. That the bytes are there is what the @unsafe functions of this file and Shader.Buffer.init(_:) ask of their caller.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Extern.swift write unseen",
+    "digest": "1eb5ae119c71bda9-413e13bf4243c35c",
+    "claim": "safe",
+    "reason": "storeBytes takes any address and any alignment of a trivial value and has no stop of its own. Word is a FixedWidthInteger that is BitwiseCopyable, as write(_:_:_:) requires, and Int(offset) widens an Int32. That the bytes are there is what the @unsafe functions of this file and Shader.Buffer.init(_:) ask of their caller.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader WebGPU/Shader.WebGPU.Heap.swift Shader.WebGPU.Heap.take call",
+    "digest": "69570881dbdabd24",
+    "claim": "unnoticeable",
+    "reason": "Outside WebAssembly the body of write(_:at:) is empty, for there is no page whose GPU could hold the words, so without the call every input gives the same result. The words reach the GPU only in a page.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Arguments.swift Shader.Arguments.subscript call",
+    "digest": "05f664f9aa11d907",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Arguments.swift Shader.Arguments.texture call",
+    "digest": "94227bcf885cb6c8",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Lane.swift Shader.Lane.index result",
+    "digest": "b3584be2d0b42fad",
+    "claim": "unnoticeable",
+    "reason": "Off the GPU lane() in Shader.Extern.swift is 0 itself, since a group there is one lane, so returning 0 in its place is the same result.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Lane.swift Shader.Lane.wait call",
+    "digest": "e33f3e6e5c40b169",
+    "claim": "unnoticeable",
+    "reason": "Off the GPU barrier() in Shader.Extern.swift has an empty body, since a group there is one lane and nothing waits, so without the call every input gives the same result.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Local.swift Shader.Local.init call",
+    "digest": "1849c4a42e6f696b",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Local.swift Shader.Local.subscript call",
+    "digest": "7a743b53c28677c8",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Local.swift Shader.Local.subscript call",
+    "digest": "22e574f44cccc8b4",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Surface.swift Shader.Surface.write call",
+    "digest": "1958a7fbddac7353",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Texture.swift Shader.Texture.read call",
+    "digest": "7af4c5a3fe9f70f7",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Texture.swift Shader.Texture.write call",
+    "digest": "56ccfdc0fce2203f",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  },
+  {
+    "place": "Sources/Shader/Shader.Texture.swift Shader.Texture.sample call",
+    "digest": "6975e6f5b1d22684",
+    "claim": "unnoticeable",
+    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
+    "writer": 9696
+  }
+]

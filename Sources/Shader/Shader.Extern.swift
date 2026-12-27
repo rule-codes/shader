@@ -1,11 +1,13 @@
 #if SHADER
     @_extern(wasm, module: "shader", name: "load")
     @_extern(c, "shader_load")
+    @unsafe
     @usableFromInline
     internal func load(_ buffer: Int32, _ offset: Int32) -> UInt32
 
     @_extern(wasm, module: "shader", name: "store")
     @_extern(c, "shader_store")
+    @unsafe
     @usableFromInline
     internal func store(_ buffer: Int32, _ offset: Int32, _ word: UInt32)
 
@@ -16,11 +18,13 @@
 
     @_extern(wasm, module: "shader", name: "load_byte")
     @_extern(c, "shader_load_byte")
+    @unsafe
     @usableFromInline
     internal func loadByte(_ buffer: Int32, _ offset: Int32) -> UInt32
 
     @_extern(wasm, module: "shader", name: "store_byte")
     @_extern(c, "shader_store_byte")
+    @unsafe
     @usableFromInline
     internal func storeByte(_ buffer: Int32, _ offset: Int32, _ byte: UInt32)
 
@@ -56,11 +60,13 @@
 
     @_extern(wasm, module: "shader", name: "load_wide")
     @_extern(c, "shader_load_wide")
+    @unsafe
     @usableFromInline
     internal func loadWide(_ buffer: Int32, _ offset: Int32) -> UInt64
 
     @_extern(wasm, module: "shader", name: "store_wide")
     @_extern(c, "shader_store_wide")
+    @unsafe
     @usableFromInline
     internal func storeWide(_ buffer: Int32, _ offset: Int32, _ words: UInt64)
 
@@ -123,4 +129,70 @@
     @_extern(c, "shader_varying_flat")
     @usableFromInline
     internal func varyingFlat(_ place: Int32, _ component: Int32) -> UInt32
+#else
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func read<Word: FixedWidthInteger & BitwiseCopyable>(_ base: UnsafeMutableRawPointer, _ offset: Int32) -> Word {
+        Word(littleEndian: unsafe base.loadUnaligned(fromByteOffset: Int(offset), as: Word.self))
+    }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func write<Word: FixedWidthInteger & BitwiseCopyable>(_ base: UnsafeMutableRawPointer, _ offset: Int32, _ word: Word) {
+        unsafe base.storeBytes(of: word.littleEndian, toByteOffset: Int(offset), as: Word.self)
+    }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func load(_ base: UnsafeMutableRawPointer, _ offset: Int32) -> UInt32 { unsafe read(base, offset) }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func store(_ base: UnsafeMutableRawPointer, _ offset: Int32, _ word: UInt32) { unsafe write(base, offset, word) }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func loadByte(_ base: UnsafeMutableRawPointer, _ offset: Int32) -> UInt32 { UInt32(unsafe read(base, offset) as UInt8) }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func storeByte(_ base: UnsafeMutableRawPointer, _ offset: Int32, _ byte: UInt32) {
+        unsafe write(base, offset, UInt8(truncatingIfNeeded: byte))
+    }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func loadWide(_ base: UnsafeMutableRawPointer, _ offset: Int32) -> UInt64 { unsafe read(base, offset) }
+
+    @unsafe
+    @inlinable
+    @inline(__always)
+    internal func storeWide(_ base: UnsafeMutableRawPointer, _ offset: Int32, _ words: UInt64) { unsafe write(base, offset, words) }
+
+    @inlinable
+    @inline(__always)
+    internal func lane() -> Int32 { 0 }
+
+    @inlinable
+    @inline(__always)
+    internal func lanes() -> Int32 { 1 }
+
+    @inlinable
+    @inline(__always)
+    internal func barrier() {}
+
+    @inlinable
+    @inline(__always)
+    internal func prefix(_ number: Float) -> Float { number }
+
+    @inlinable
+    @inline(__always)
+    internal func final(_ number: Float) -> Float { number }
 #endif

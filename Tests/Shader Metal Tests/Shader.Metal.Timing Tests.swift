@@ -29,5 +29,33 @@
             #expect(timing.entries.isEmpty)
             #expect(timing.report == "kernel\truns\tseconds\tms a run\tshare\n")
         }
+
+        @Test
+        func `runs that took no time have no share, and a small fraction keeps its zeros and its sign`() {
+            let still = Shader.Metal.Timing()
+            still.record("still", seconds: 0)
+            #expect(still.report == "kernel\truns\tseconds\tms a run\tshare\nstill\t1\t0.000\t0.000\t0.0%\n")
+            let back = Shader.Metal.Timing()
+            back.record("back", seconds: -0.0625)
+            back.record("on", seconds: 0.0703125)
+            #expect(
+                back.report == """
+                    kernel\truns\tseconds\tms a run\tshare
+                    on\t1\t0.070\t70.313\t900.0%
+                    back\t1\t-0.063\t-62.500\t-800.0%
+
+                    """
+            )
+        }
+
+        @Test
+        func `seconds past every whole number of thousandths, and seconds that are no number, are written as they are`() {
+            let long = Shader.Metal.Timing()
+            long.record("long", seconds: 1e300)
+            #expect(long.report == "kernel\truns\tseconds\tms a run\tshare\nlong\t1\t1e+300\t1e+303\t100.0%\n")
+            let none = Shader.Metal.Timing()
+            none.record("none", seconds: .nan)
+            #expect(none.report == "kernel\truns\tseconds\tms a run\tshare\nnone\t1\tnan\tnan\t0.0%\n")
+        }
     }
 #endif

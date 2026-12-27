@@ -32,7 +32,7 @@
             let shorts = unsafe Shader.Buffer<SIMD2<Int16>>(memory)
             let pixels = unsafe Shader.Buffer<SIMD4<Float>>(memory)
             let arguments = unsafe Shader.Arguments([memory])
-            let texture = Shader.Texture(pixels, columns: 4, rows: 4)
+            guard let texture = Shader.Texture(pixels, columns: 4, rows: 4) else { return }
             let surface = Shader.Surface(pixels, columns: 4)
             let place = Shader.Place(column: 1, row: 2)
             let vector = SIMD4<Float>(1, 2, 3, 4)

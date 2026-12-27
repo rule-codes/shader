@@ -15,11 +15,14 @@
                 #expect(Shader.Metal.Pool.size(257) == 512)
                 #expect(Shader.Metal.Pool.size(1_048_576) == 1_048_576)
                 #expect(Shader.Metal.Pool.size(1_048_577) == 2_097_152)
+                #expect(Shader.Metal.Pool.size(Cardinal(UInt(Int.max))) == Cardinal(UInt(Int.max) + 1))
+                #expect(Shader.Metal.Pool.size(Cardinal(UInt.max)) == Cardinal(UInt.max))
             }
 
             @Test func `a kept buffer is taken for a size it holds at no more than twice its size`() {
                 #expect(Shader.Metal.Pool.fitting(512, among: [256, 1024, 2048]) == 1024)
                 #expect(Shader.Metal.Pool.fitting(512, among: [2048]) == nil)
+                #expect(Shader.Metal.Pool.fitting(Cardinal(UInt.max - 1), among: [Cardinal(UInt.max - 1)]) == Cardinal(UInt.max - 1))
             }
 
             @Test func `a full pool lets go of what was given longest ago`() throws {

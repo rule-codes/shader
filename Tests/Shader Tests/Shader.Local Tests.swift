@@ -1,4 +1,5 @@
 import Shader
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -16,4 +17,19 @@ struct `Shader.Local Tests` {
         #expect(keeps(Int32.min, from: 0))
         #expect(keeps(UInt32.max, from: 0))
     }
+
+    #if os(macOS) || os(Linux) || os(Windows)
+        @Test(.hang)
+        func `reading past the last word stops the process`() async {
+            await #expect(processExitsWith: .failure) { _ = Shader.Local<3, Int32>(0)[3] }
+        }
+
+        @Test(.hang)
+        func `writing before the first word stops the process`() async {
+            await #expect(processExitsWith: .failure) {
+                var local = Shader.Local<3, Int32>(0)
+                local[-1] = 1
+            }
+        }
+    #endif
 }

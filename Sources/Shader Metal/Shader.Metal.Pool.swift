@@ -11,21 +11,22 @@
             var given: UInt64 = 0
 
             public init(bound: Cardinal = 2_147_483_648) {
-                self.bound = Int(bitPattern: bound)
+                self.bound = Int(clamping: bound)
             }
         }
     }
 
     extension Shader.Metal.Pool {
         public static func size(_ length: Cardinal) -> Cardinal {
-            let length = Swift.max(Int(bitPattern: length), 256)
-            guard length > 1 << 20 else { return Cardinal(UInt(1 << (Int.bitWidth - (length - 1).leadingZeroBitCount))) }
-            return Cardinal(UInt((length + (1 << 20) - 1) & ~((1 << 20) - 1)))
+            let length = Swift.max(UInt(length), 256)
+            guard length > 1 << 20 else { return Cardinal((1 as UInt) << (UInt.bitWidth - (length - 1).leadingZeroBitCount)) }
+            let last = (length - 1) | (1 << 20 - 1)
+            return Cardinal(last == .max ? last : last + 1)
         }
 
         public static func fitting(_ size: Cardinal, among sizes: some Swift.Sequence<Cardinal>) -> Cardinal? {
             var best: Cardinal?
-            for other in sizes where other >= size && other <= size + size && other < best ?? .max { best = other }
+            for other in sizes where other >= size && UInt(other) - UInt(size) <= UInt(size) && other < best ?? .max { best = other }
             return best
         }
 

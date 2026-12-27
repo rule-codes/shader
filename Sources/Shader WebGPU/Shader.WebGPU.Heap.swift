@@ -11,7 +11,7 @@
             public init(words capacity: Cardinal) {
                 self.capacity = capacity
                 #if os(WASI)
-                    shaderWebGPUReserve(Int32(clamping: Int(bitPattern: capacity)))
+                    shaderWebGPUReserve(Int32(clamping: Int(clamping: capacity)))
                 #endif
             }
         }
@@ -19,17 +19,17 @@
 
     extension Shader.WebGPU.Heap {
         public mutating func take(_ words: Cardinal) -> UInt32? {
-            let used = Int(bitPattern: top)
-            let asked = Int(bitPattern: words)
-            let start = (used + 63) & ~63
-            let end = start + asked
-            guard end <= Int(bitPattern: capacity) else { return nil }
-            top = Ordinal(UInt(end))
-            return UInt32(start)
+            let used = UInt(bitPattern: Int(bitPattern: top))
+            let asked = UInt(bitPattern: Int(bitPattern: words))
+            let capacity = UInt(bitPattern: Int(bitPattern: capacity))
+            let start = (used &+ 63) & ~63
+            guard start >= used, start <= capacity, asked <= capacity - start, let place = UInt32(exactly: start) else { return nil }
+            top = Ordinal(start &+ asked)
+            return place
         }
 
         public mutating func take<Value>(_ values: [Value]) -> UInt32? {
-            let words = (values.count * MemoryLayout<Value>.stride + 3) / 4
+            let words = (values.count &* MemoryLayout<Value>.stride &+ 3) / 4
             guard let place = take(Cardinal(UInt(Swift.max(words, 1)))) else { return nil }
             Self.write(values, at: place)
             return place

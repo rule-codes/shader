@@ -34,7 +34,7 @@
             let whole = entries.reduce(0) { $0 + $1.seconds }
             var text = "kernel\truns\tseconds\tms a run\tshare\n"
             for entry in entries {
-                let each = entry.count > 0 ? 1000 * entry.seconds / Double(entry.count) : 0
+                let each = 1000 * entry.seconds / Double(entry.count)
                 let share = whole > 0 ? 100 * entry.seconds / whole : 0
                 text += "\(entry.name)\t\(entry.count)\t\(Self.fixed(entry.seconds, 3))\t\(Self.fixed(each, 3))\t\(Self.fixed(share, 1))%\n"
             }
@@ -44,12 +44,10 @@
         static func fixed(_ value: Double, _ places: Int) -> Swift.String {
             var scale = 1.0
             for _ in 0..<places { scale *= 10 }
-            let whole = (value * scale).rounded()
-            let integer = Int(whole / scale)
-            let fraction = Int(abs(whole) - abs(Double(integer)) * scale)
-            guard places > 0 else { return "\(integer)" }
-            let digits = Swift.String(fraction)
-            return "\(integer).\(Swift.String(repeating: "0", count: Swift.max(places - digits.count, 0)))\(digits)"
+            guard let whole = Int(exactly: (value * scale).rounded()) else { return "\(value)" }
+            let digits = Swift.String(whole.magnitude)
+            let padded = Swift.String(repeating: "0", count: Swift.max(places + 1 - digits.utf8.count, 0)) + digits
+            return "\(whole < 0 ? "-" : "")\(padded.dropLast(places)).\(padded.suffix(places))"
         }
     }
 

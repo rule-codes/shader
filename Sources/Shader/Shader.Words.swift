@@ -3,12 +3,12 @@ extension Shader {
     public struct Words {
         #if SHADER
             @usableFromInline
-            internal let index: Int32
+            internal let base: Int32
 
             @inlinable
             @inline(__always)
-            internal init(index: Int32) {
-                self.index = index
+            internal init(base: Int32) {
+                self.base = base
             }
         #else
             @usableFromInline
@@ -28,18 +28,10 @@ extension Shader.Words {
     @inline(__always)
     public subscript(offset: Int32) -> UInt32 {
         get {
-            #if SHADER
-                load(index, offset)
-            #else
-                UInt32(littleEndian: unsafe base.loadUnaligned(fromByteOffset: Int(offset), as: UInt32.self))
-            #endif
+            unsafe load(base, offset)
         }
         nonmutating set {
-            #if SHADER
-                store(index, offset, newValue)
-            #else
-                unsafe base.storeBytes(of: newValue.littleEndian, toByteOffset: Int(offset), as: UInt32.self)
-            #endif
+            unsafe store(base, offset, newValue)
         }
     }
 }
@@ -49,18 +41,10 @@ extension Shader.Words {
     @inline(__always)
     public subscript(byte offset: Int32) -> UInt8 {
         get {
-            #if SHADER
-                UInt8(truncatingIfNeeded: loadByte(index, offset))
-            #else
-                unsafe base.load(fromByteOffset: Int(offset), as: UInt8.self)
-            #endif
+            UInt8(truncatingIfNeeded: unsafe loadByte(base, offset))
         }
         nonmutating set {
-            #if SHADER
-                storeByte(index, offset, UInt32(newValue))
-            #else
-                unsafe base.storeBytes(of: newValue, toByteOffset: Int(offset), as: UInt8.self)
-            #endif
+            unsafe storeByte(base, offset, UInt32(newValue))
         }
     }
 }
@@ -70,18 +54,10 @@ extension Shader.Words {
     @inline(__always)
     public subscript(wide offset: Int32) -> UInt64 {
         get {
-            #if SHADER
-                loadWide(index, offset)
-            #else
-                UInt64(littleEndian: unsafe base.loadUnaligned(fromByteOffset: Int(offset), as: UInt64.self))
-            #endif
+            unsafe loadWide(base, offset)
         }
         nonmutating set {
-            #if SHADER
-                storeWide(index, offset, newValue)
-            #else
-                unsafe base.storeBytes(of: newValue.littleEndian, toByteOffset: Int(offset), as: UInt64.self)
-            #endif
+            unsafe storeWide(base, offset, newValue)
         }
     }
 }

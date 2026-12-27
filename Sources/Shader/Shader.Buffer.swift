@@ -8,7 +8,7 @@ extension Shader {
             @inlinable
             @inline(__always)
             public init(_ index: Int32) {
-                words = Shader.Words(index: index)
+                words = Shader.Words(base: index)
             }
         #else
             @unsafe
