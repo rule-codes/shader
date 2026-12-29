@@ -4,7 +4,7 @@ Use this package to write a kernel, code that runs at every place of a grid over
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -12,6 +12,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Shader", package: "shader")`
 - `.product(name: "Shader Metal", package: "shader")`
 - `.product(name: "Shader WebGPU", package: "shader")`, which needs `traits: ["WebGPU"]` on the `.package` line
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
