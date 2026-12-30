@@ -8,7 +8,7 @@
   },
   {
     "place": "Sources/Shader/Shader.Arguments.swift texture index",
-    "digest": "c4087b789907617a-a4dd8282b0252248",
+    "digest": "c4087b789907617a-491bdb006525b001",
     "claim": "precondition",
     "reason": "Kernel, Vertex and Fragment take their textures in init(_ arguments: Shader.Arguments), a requirement that can neither fail nor return nothing. Arguments.init(_:textures:) is @unsafe: whoever calls it promises a texture for each number the kernel asks for. An exit test holds the first number past the end.",
     "writer": 9696
@@ -36,14 +36,14 @@
   },
   {
     "place": "Sources/Shader/Shader.Extern.swift read unseen",
-    "digest": "a46e0986e8cee3ab-550d3731f5ed2665",
+    "digest": "b3f939468291fb31-36ca47434bf1c79d",
     "claim": "safe",
     "reason": "loadUnaligned takes any address and any alignment and has no stop of its own. Word is a FixedWidthInteger that is BitwiseCopyable, as read(_:_:) requires, and Int(offset) widens an Int32. That the bytes are there is what the @unsafe functions of this file and Shader.Buffer.init(_:) ask of their caller.",
     "writer": 9696
   },
   {
     "place": "Sources/Shader/Shader.Extern.swift write unseen",
-    "digest": "1eb5ae119c71bda9-413e13bf4243c35c",
+    "digest": "733a7ca5efa32e51-492ea068eea4d5d6",
     "claim": "safe",
     "reason": "storeBytes takes any address and any alignment of a trivial value and has no stop of its own. Word is a FixedWidthInteger that is BitwiseCopyable, as write(_:_:_:) requires, and Int(offset) widens an Int32. That the bytes are there is what the @unsafe functions of this file and Shader.Buffer.init(_:) ask of their caller.",
     "writer": 9696
