@@ -56,20 +56,6 @@
     "writer": 9696
   },
   {
-    "place": "Sources/Shader/Shader.Arguments.swift Shader.Arguments.subscript call",
-    "digest": "05f664f9aa11d907",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Arguments.swift Shader.Arguments.texture call",
-    "digest": "94227bcf885cb6c8",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
     "place": "Sources/Shader/Shader.Lane.swift Shader.Lane.index result",
     "digest": "b3584be2d0b42fad",
     "claim": "unnoticeable",
@@ -81,55 +67,6 @@
     "digest": "e33f3e6e5c40b169",
     "claim": "unnoticeable",
     "reason": "Off the GPU barrier() in Shader.Extern.swift has an empty body, since a group there is one lane and nothing waits, so without the call every input gives the same result.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Local.swift Shader.Local.init call",
-    "digest": "1849c4a42e6f696b",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Local.swift Shader.Local.subscript call",
-    "digest": "7a743b53c28677c8",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Local.swift Shader.Local.subscript call",
-    "digest": "22e574f44cccc8b4",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Surface.swift Shader.Surface.write call",
-    "digest": "1958a7fbddac7353",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Texture.swift Shader.Texture.read call",
-    "digest": "7af4c5a3fe9f70f7",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Texture.swift Shader.Texture.write call",
-    "digest": "56ccfdc0fce2203f",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
-    "writer": 9696
-  },
-  {
-    "place": "Sources/Shader/Shader.Texture.swift Shader.Texture.sample call",
-    "digest": "6975e6f5b1d22684",
-    "claim": "unnoticeable",
-    "reason": "Only a GPU build, made with -D SHADER by rule codes shader, compiles this branch. No trait or setting of this package sets SHADER, so every build its tests can make leaves the branch out, and there the change gives the same result for every input.",
     "writer": 9696
   }
 ]
