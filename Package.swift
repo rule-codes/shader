@@ -6,6 +6,7 @@ let package = Package(
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
     products: [
         .library(name: "Shader", targets: ["Shader"]),
+        .library(name: "Shader Test Support", targets: ["Shader Test Support"]),
         .library(name: "Shader Metal", targets: ["Shader Metal"]),
         .library(name: "Shader WebGPU", targets: ["Shader WebGPU"]),
     ],
@@ -43,10 +44,18 @@ let package = Package(
             ],
             swiftSettings: [.enableExperimentalFeature("Extern")]
         ),
+        .target(
+            name: "Shader Test Support",
+            dependencies: [
+                .target(name: "Shader")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Shader Tests",
             dependencies: [
                 .target(name: "Shader"),
+                .target(name: "Shader Test Support"),
                 .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ]
         ),
