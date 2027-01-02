@@ -16,7 +16,7 @@
                 #expect(Shader.Metal.Pool.size(1_048_576) == 1_048_576)
                 #expect(Shader.Metal.Pool.size(1_048_577) == 2_097_152)
                 #expect(Shader.Metal.Pool.size(Cardinal(UInt(Int.max))) == Cardinal(UInt(Int.max) + 1))
-                #expect(Shader.Metal.Pool.size(Cardinal(UInt.max)) == Cardinal(UInt.max))
+                #expect(Shader.Metal.Pool.size(Cardinal.max) == Cardinal.max)
             }
 
             @Test func `a kept buffer is taken for a size it holds at no more than twice its size`() {

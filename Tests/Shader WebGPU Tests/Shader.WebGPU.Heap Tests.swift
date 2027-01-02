@@ -47,17 +47,17 @@
         @Test
         func `a piece larger than any heap is refused, and one that ends the heap leaves room for none`() {
             var heap = Shader.WebGPU.Heap(words: 256)
-            #expect(heap.take(Cardinal(UInt.max)) == nil)
+            #expect(heap.take(Cardinal.max) == nil)
             #expect(heap.top == 0)
-            var whole = Shader.WebGPU.Heap(words: Cardinal(UInt.max))
-            #expect(whole.take(Cardinal(UInt.max)) == 0)
+            var whole = Shader.WebGPU.Heap(words: Cardinal.max)
+            #expect(whole.take(Cardinal.max) == 0)
             #expect(whole.take(1) == nil)
             #expect(whole.take(0) == nil)
         }
 
         @Test
         func `a piece whose start no 32-bit place can name is refused`() {
-            var heap = Shader.WebGPU.Heap(words: Cardinal(UInt.max))
+            var heap = Shader.WebGPU.Heap(words: Cardinal.max)
             #expect(heap.take(Cardinal(UInt(UInt32.max) - 63)) == 0)
             #expect(heap.take(1) == UInt32.max - 63)
             #expect(heap.take(1) == nil)
