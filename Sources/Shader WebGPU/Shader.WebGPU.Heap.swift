@@ -64,4 +64,6 @@
             #endif
         }
     }
+
+    extension Shader.WebGPU.Heap: Swift.Hashable {}
 #endif

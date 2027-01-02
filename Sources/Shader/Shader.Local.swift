@@ -41,3 +41,5 @@ extension Shader.Local {
         }
     }
 }
+
+extension Shader.Local: Swift.Sendable where Element: Swift.Sendable {}
